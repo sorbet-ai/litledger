@@ -311,6 +311,7 @@ class Actor:
     session: str | None = None
     project: str = "default"
     projects: tuple[str, ...] | None = None  # projects this principal may use; None = all
+    unset: bool = False  # the request named no project, so `project` is only the fallback: tools refuse to write there
     role: str = "member"  # effective role: admin | member (an agent never outranks the person who owns it)
 
     def may_use(self, project: str) -> bool:

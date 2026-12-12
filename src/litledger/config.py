@@ -14,7 +14,7 @@ PREFIX = "LITLEDGER_"
 TOOLSETS = {"core": ["find", "discover", "resolve", "work", "read", "note", "tag", "export"],
             "graph": ["graph", "snowball", "entity", "link"], "maps": ["map_get", "map_edit"], "learn": ["curriculum"],
             "check": ["check"],
-            "admin": ["status", "update_work"]}
+            "admin": ["status", "update_work", "project"]}
 
 
 def _field(key: str, label: str, help: str = "", *, secret: bool = False, provider: str | None = None,

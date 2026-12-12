@@ -40,8 +40,9 @@ litledger snapshot                                 # litledger/ folder to commit
 ```
 
 Project comes from `.litledger.toml` (`project = "name"`), `--project`, or `LITLEDGER_PROJECT`. Over MCP it comes from
-the client's config (the repo's `.mcp.json` header), else the account's default; outputs show `project=…`. When that
-isn't this repo's project, pass `project=` on each call.
+the client's config (the repo's `.mcp.json` header: `"headers": {"X-Litledger-Project": "name"}`); outputs show
+`project=…`. When that isn't this repo's project, pass `project="<repo or topic name>"` on each call. A write that
+names no project is refused (there is no catch-all to fill up); a new name makes a new project.
 
 ## Extra toolsets (ask the user to enable via the X-Litledger-Tools header when needed)
 

@@ -34,6 +34,7 @@ def actor_from(request: Request | None) -> Actor:
         project = h.get("x-litledger-project") or request.query_params.get("project") or ""
         if not project:
             project = src.projects[0] if src.projects else "default"
+            a.unset = not src.projects
         a.project = project_slug(project)
         a.agent = h.get("x-litledger-agent") or None
         a.session = h.get("mcp-session-id") or h.get("x-litledger-session") or src.session

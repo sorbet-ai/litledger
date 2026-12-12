@@ -122,7 +122,7 @@ def test_syllabus_markdown(lg, actor):
 
 
 def test_rest_routes_and_reading_progress(client):
-    c, h = client, {}
+    c, h = client, {"X-Litledger-Project": "t"}
     c.post("/api/v1/tools/resolve", json={"items": ["2412.06464"], "add": True}, headers=h)
     made = c.post("/api/v1/curricula", json={"title": "Gating", "ops": [{"op": "stage", "key": "a", "title": "Core"},
                                                                       {"op": "read", "stage": "a", "work": "yang2024gated", "why": "w"}]}, headers=h).json()
